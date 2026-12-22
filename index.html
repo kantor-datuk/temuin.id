@@ -391,7 +391,7 @@ const board=canvasTex(512,384,()=>{});
 box(3.5,2.65,.12,0x8a5a2b,0,0,0,g);
 const p=new THREE.Mesh(new THREE.PlaneGeometry(3.25,2.42),new THREE.MeshBasicMaterial({map:board.tex}));
 p.position.z=.08;g.add(p)})();
-const clockG=new THREE.Group();clockG.position.set(-W/2+.24,4.3,1.25);clockG.rotation.y=Math.PI/2;clockG.scale.setScalar(1.05);scene.add(clockG); /* jam di dinding depan Pandir (ACC Datuk 22 Des 16.31) */
+const clockG=new THREE.Group();clockG.position.set(-W/2+.24,4.62,-.3);clockG.rotation.y=Math.PI/2;clockG.scale.setScalar(.82);scene.add(clockG); /* jam center tengah antara 2 jendela dinding kiri z=-3.6 & z=3.0 (koreksi Datuk 22 Des 16.54), pas di celah panel akustik-plak neon */
 cyl(.62,.62,.09,0x10243E,0,0,0,clockG).rotation.x=Math.PI/2;
 cyl(.54,.54,.1,0xffffff,0,0,.01,clockG).rotation.x=Math.PI/2;
 const hourH=box(.07,.34,.03,0x10243E,0,.14,.08,clockG);const minH=box(.05,.48,.03,0xF05A00,0,.2,.09,clockG);
@@ -530,12 +530,7 @@ const p=cy(.045,.045,len,BLACK,(s[0]+s[1])/2,6.18,-D/2+.28);p.rotation.z=Math.PI
 [-9.5,-5.3,2.3,8.4].forEach(x=>edison(x,5.66,-D/2+.28));
 const conduitL=cy(.045,.045,16.4,BLACK,-W/2+.22,6.18,0);conduitL.rotation.x=Math.PI/2;
 [-5.5,-.3,4.9].forEach(z=>edison(-W/2+.22,5.66,z));
-/* --- CONTENT STUDIO: zona meja Pandir, dinding kiri --- */
-/* garis zona putus-putus tipis di lantai (visual saja, tanpa collision) */
-(function(){/* garis zona lantai dihapus: bocor menembus area meja Pandir (koreksi Datuk 22 Des 03.23) */
-const label=planeTex(2.2,.34,(g,w,h)=>{g.clearRect(0,0,w,h);g.fillStyle='#a855f7';
-g.font='900 52px system-ui';g.textAlign='center';g.fillText('CONTENT STUDIO',w/2,h/2+18)});
-label.material.transparent=true;label.rotation.x=-Math.PI/2;label.rotation.z=Math.PI/2;label.position.set(-10.55,.014,-.3);scene.add(label)})();
+/* --- CONTENT STUDIO: zona meja Pandir, dinding kiri (label teks lantai dihapus, koreksi Datuk 22 Des 16.55) --- */
 /* panel akustik slat kayu nempel bata, belakang meja Pandir */
 bx(.08,1.9,2.3,0x24262a,-12.5,3.15,-.3);
 for(let i=0;i<9;i++)bx(.06,1.78,.13,0x9a6b3f,-12.44,3.15,-1.32+i*.255);
@@ -870,13 +865,7 @@ function slot(x,z,ry,txt){
   m.rotation.x=-Math.PI/2;m.position.y=.07;g.add(m)}
 slot(-10.6,7.25,Math.PI/2,'SLOT 11');
 slot(11.35,7.25,-Math.PI/2,'SLOT 12');
-function clusterLabel(x,z,ry,txt,col){
-  const c=canvasTex(640,110,(gg,w,h)=>{gg.clearRect(0,0,w,h);gg.fillStyle=col;
-    gg.fillStyle='rgba(255,255,255,.75)';gg.fillRect(20,14,w-40,82);gg.fillStyle=col;gg.font='900 58px system-ui';gg.textAlign='center';gg.fillText(txt,w/2,74)});
-  const m=new THREE.Mesh(new THREE.PlaneGeometry(3.4,.58),new THREE.MeshBasicMaterial({map:c.tex,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
-  m.rotation.x=-Math.PI/2;m.rotation.z=ry;m.position.set(x,.07,z);scene.add(m)}
-clusterLabel(-9.7,-.3,Math.PI/2,'PRODUKSI KONTEN','rgba(190,70,0,.85)');
-clusterLabel(9.7,.8,-Math.PI/2,'JUALAN','rgba(0,110,80,.85)');
+/* label teks lantai klaster dihapus (koreksi Datuk 22 Des 16.55), lantai bersih; SLOT 11/12 tetap */
 })();
 const cats=[makeCat('Bara',0xf59e0b,0xb45309),makeCat('Embun',0x9aa7b8,0x64748b)];
 cats[0].g.position.set(3.7,0,6.35);cats[1].g.position.set(5.9,0,7.75);/* kucing selalu di lantai (y=0), bukan di cat tree */
