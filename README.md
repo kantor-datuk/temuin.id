@@ -141,3 +141,19 @@ Slot cadangan divisi 11–12 ditandai outline lantai pojok depan.
 Manifest PWA 10 divisi 50 tim; tidak ada service worker, index
 memakai meta no-cache (cache GitHub Pages maks ±10 menit,
 tutup-buka aplikasi untuk update).
+
+## Divisi Meta Ads — Adis (ACC Datuk 22 Des 2026 23.19 WIB)
+
+Kantor kini 11 tampil total 54 tim. Adis kepala Divisi Meta Ads
+(4 tim: Riset & Strategi Iklan; Media Buying & Campaign; Creative Ads
+& Koordinasi Produksi; Analitik & Optimasi) di bawah Umar CEO.
+Karakter perempuan ponytail hitam, outfit kasual fuchsia #C026D3,
+tanpa rona pipi (`models/karyawan-adis.gltf`, generator `ponytail` +
+`blush: False`). Meja di slot cadangan 11 pojok depan kiri tanpa
+teks/garis penanda lantai (pot tanaman digeser), monitor saat kerja
+animasi dashboard iklan, santai/kosong layar hitam logo Temuin
+Insight. Header/pil/kartu 11 divisi 54 tim; endpoint status +
+`status.json` memuat baris Adis kerja 4 tim. Tanpa ACC Datuk dilarang
+pengeluaran, top-up saldo iklan, launch kampanye berbayar, ubah
+harga/penawaran. Space pribadi disamakan (model GLB, meja, monitor
+ads, seed Adis).

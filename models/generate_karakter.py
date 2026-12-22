@@ -393,7 +393,7 @@ def build_hair(m, cfg, hair):
                 (-0.22, 2.26, -0.22, 0.27, 0.18, 0.24, 0.99, 0.05),
                 (0.08, 2.28, -0.24, 0.28, 0.18, 0.25, 0.96, 0.02),
                 (0.34, 2.20, -0.24, 0.25, 0.17, 0.23, 0.93, -0.04)]:
-            m.ellipsoid(1, (fx, fy, fz), (rx, ry, rz), shade(hair, sh), H,
+            m.ellipsoid(1, (fx, fy - 0.05, fz - 0.03), (rx, ry * 0.78, rz), shade(hair, sh), H,
                         region="hair", seg_u=14, seg_v=11,
                         rot=(0.30, 0, tilt))
         # poni samping menyapu dari belah kiri: 3 lock terpisah, bukan
@@ -401,7 +401,7 @@ def build_hair(m, cfg, hair):
         for fx, fy, w, sh, tilt in [(-0.30, 2.20, 0.20, 1.07, 0.28),
                                     (-0.02, 2.24, 0.24, 1.05, 0.10),
                                     (0.28, 2.20, 0.21, 1.02, -0.12)]:
-            m.ellipsoid(1, (fx, fy, 0.31), (w, 0.15, 0.19),
+            m.ellipsoid(1, (fx, fy - 0.03, 0.30), (w, 0.12, 0.18),
                         shade(hair, sh), H, region="hair",
                         seg_u=14, seg_v=11, rot=(0.34, 0, tilt))
         m.ellipsoid(1, (-0.45, 2.08, 0.16), (0.15, 0.22, 0.16),
@@ -1008,6 +1008,11 @@ CONFIGS = [
      "hair_style": "sleek_bob", "blush": False,
      "skin": "#f0c297", "hair": "#2e1a10", "iris": "#3b2314", "main": "#2563eb",
      "dark": "#1e40af", "inner": "#ffffff", "pants": "#e7ddcb", "shoe": "#26303c",
+     "glasses": False},
+    {"id": "adis", "file": "karyawan-adis", "name": "Adis", "gender": "female",
+     "hair_style": "ponytail", "blush": False,
+     "skin": "#f2c49b", "hair": "#1c1410", "iris": "#3b2314", "main": "#c026d3",
+     "dark": "#86198f", "inner": "#ffffff", "pants": "#312e4a", "shoe": "#26303c",
      "glasses": False},
 ]
 

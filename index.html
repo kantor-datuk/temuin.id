@@ -76,7 +76,7 @@ body.fs #announce{display:block;height:27px;margin:0 -14px 9px;background:linear
 </div>
 <div id="barstatus">
 <div class="row" id="updated"></div>
-<div class="row" id="counts">10 divisi · total 50 tim</div>
+<div class="row" id="counts">11 divisi · total 54 tim</div>
 <div class="row" id="statusline">Memuat status…</div>
 </div>
 </div>
@@ -128,7 +128,8 @@ const DIVS=[
 {id:'pandir',name:'Pandir',role:'Kreator CapCut',color:0xEAB308,css:'#EAB308',teams:0,hair:'hood',hairC:0xEAB308,skin:0xe8b088},
 {id:'gita',name:'Gita',role:'Divisi GitHub',color:0x7c3aed,css:'#7c3aed',teams:5,hair:'long',hairC:0x1f2937,skin:0xf2c49b},
 {id:'rizki',name:'Rizki',role:'Divisi Operasional & Keuangan',color:0x14532D,css:'#14532D',teams:2,hair:'short',hairC:0x2b2118,skin:0xeec39a},
-{id:'sinta',name:'Sinta',role:'Divisi Strategi Marketing',color:0x2563EB,css:'#2563EB',teams:5,hair:'bob',hairC:0x2e1a10,skin:0xf0c297,noBlush:1}];
+{id:'sinta',name:'Sinta',role:'Divisi Strategi Marketing',color:0x2563EB,css:'#2563EB',teams:5,hair:'bob',hairC:0x2e1a10,skin:0xf0c297,noBlush:1},
+{id:'adis',name:'Adis',role:'Divisi Meta Ads',color:0xC026D3,css:'#C026D3',teams:4,hair:'ponytail',hairC:0x1c1410,skin:0xf2c49b,noBlush:1}];
 let statusData={},statusLoaded=false;DIVS.forEach(d=>statusData[d.id]={status:'santai',activity:'Lagi santai di kantor'});
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(innerWidth/innerHeight<0.7?60:42,innerWidth/innerHeight,2,160); /* FOV portrait HP: kantor utuh, karakter tetap terbaca */
@@ -333,6 +334,16 @@ pts2.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
 pts2.forEach(q=>{g.fillStyle='#fff';g.beginPath();g.arc(q[0],q[1],3.4,0,7);g.fill()});
 g.fillStyle='#dbe7f5';g.font='700 12px system-ui';g.textAlign='center';
 g.fillText('Funnel',68,156);g.fillText('Penjualan',196,156)}
+else if(s.div.id==='adis'){
+/* dashboard iklan: kartu kampanye + batang hasil + garis tren (tanpa angka klaim) */
+for(let i=0;i<3;i++){const y=38+i*34;g.fillStyle=i===Math.floor(s.t)%3?'#c026d3':'#334155';
+g.fillRect(14,y,108,26);g.fillStyle='#fff';g.font='800 12px system-ui';g.textAlign='left';
+g.fillText(['Kampanye','Iklan','Audiens'][i],22,y+17)}
+for(let i=0;i<5;i++){const bh=24+i*14+Math.sin(s.t*2+i)*5,x=142+i*21;
+g.fillStyle=i===4?'#22c55e':'#c026d3';g.fillRect(x,140-bh,14,bh)}
+g.strokeStyle='#f59e0b';g.lineWidth=3;g.beginPath();
+for(let i=0;i<5;i++){const x=149+i*21,y=124-i*14+Math.sin(s.t*2+i)*5;i?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+g.fillStyle='#dbe7f5';g.font='700 12px system-ui';g.textAlign='center';g.fillText('Meta Ads',68,156);g.fillText('Hasil',196,156)}
 else{g.strokeStyle='#22c55e';g.lineWidth=4;g.beginPath();
 for(let x=0;x<=228;x+=12){const y=112-Math.abs(Math.sin(x*.05+s.t*2))*62-Math.sin(x*.013+s.t)*14;
 x===0?g.moveTo(14+x,y):g.lineTo(14+x,y)}g.stroke();
@@ -358,12 +369,13 @@ for(let i=0;i<5;i++){const a=i/5*Math.PI*2;box(.42,.06,.09,0x334155,Math.cos(a)*
 desks[div.id]={group:g,x,z,ry,seat:new THREE.Vector3(x,0,z).add(new THREE.Vector3(Math.sin(ry)*.84,0,Math.cos(ry)*.84))};
 return g}
 /* SUSUN BARU ACC Datuk 22 Des 2026 16.31 WIB: klaster kerja, meja menempel dinding.
-   DIVS: 0 Maya 1 Umar 2 Dian 3 Tegar 4 Ines 5 Novel 6 Pandir 7 Gita 8 Rizki 9 Sinta */
+   DIVS: 0 Maya 1 Umar 2 Dian 3 Tegar 4 Ines 5 Novel 6 Pandir 7 Gita 8 Rizki 9 Sinta 10 Adis */
 desk(DIVS[0],-9.7,-7.0,0,true);desk(DIVS[1],-6.5,-7.0,0,true); /* eksekutif belakang kiri */
 desk(DIVS[5],8.4,-7.1,0); /* Novel pojok tenang belakang kanan */
 desk(DIVS[4],-11.65,-3.6,Math.PI/2);desk(DIVS[6],-11.65,-0.3,Math.PI/2);desk(DIVS[3],-11.65,3.0,Math.PI/2); /* klaster produksi kiri */
 desk(DIVS[7],11.25,-5.6,-Math.PI/2); /* Gita dinding kanan belakang */
 desk(DIVS[2],11.25,-2.4,-Math.PI/2);desk(DIVS[9],11.25,0.8,-Math.PI/2);desk(DIVS[8],11.25,4.0,-Math.PI/2); /* klaster jualan kanan */
+desk(DIVS[10],-11.65,6.6,Math.PI/2); /* Adis slot cadangan 11 pojok depan kiri, tanpa penanda lantai */
 /* rak buku */
 (function(){const g=new THREE.Group();g.position.set(-3.6,0,-8.25);scene.add(g);
 box(3.4,3.6,.5,0x8a5a2b,0,1.8,-.1,g);
@@ -403,7 +415,7 @@ cyl(.055,.055,.05,0xF05A00,0,0,.19,clockG).rotation.x=Math.PI/2;
 function plant(x,z,s){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(s||1);scene.add(g);
 cyl(.34,.26,.55,0xc96f4a,0,.3,0,g);cyl(.05,.07,.8,0x5b4632,0,.9,0,g);
 sph(.55,0x2e7d32,0,1.55,0,g);sph(.42,0x388e3c,.35,1.3,.15,g);sph(.4,0x43a047,-.35,1.35,-.1,g)}
-plant(-11.9,8.0,1.05);plant(-.2,8.05,.8);plant(12.0,-8.0,.9);/* pot kanan dipindah pojok belakang: tempatnya meja Sinta */
+plant(-9.6,8.05,.85); /* pot digeser dari slot 11 meja Adis */plant(-.2,8.05,.8);plant(12.0,-8.0,.9);/* pot kanan dipindah pojok belakang: tempatnya meja Sinta */
 const lamps=[];
 [[-9.5,-D/2+.35],[7.2,-D/2+.35],[-W/2+.35,5.2]].forEach(p=>{const g=new THREE.Group();g.position.set(p[0],4.7,p[1]);scene.add(g);
 box(.16,.5,.16,0x334155,0,0,0,g);const bulb=sph(.21,0xffe9b8,0,.38,0,g);
@@ -511,7 +523,7 @@ bx(W+.85,.09,.06,ORANGE,0,-.42,D/2+.47);bx(.06,.09,D+.85,ORANGE,W/2+.47,-.42,0);
 const ring=new THREE.Mesh(new THREE.RingGeometry(4.45,4.62,56),
 new THREE.MeshBasicMaterial({color:ORANGE,polygonOffset:true,polygonOffsetFactor:-8,polygonOffsetUnits:-8}));
 ring.rotation.x=-Math.PI/2;ring.position.set(0,.2,.6);ring.renderOrder=4;ring.scale.set(1,.66,1);scene.add(ring);
-/* strip warna divisi di bibir meja (identitas 10 divisi, termasuk Sinta) */
+/* strip warna divisi di bibir meja (identitas 11 divisi, termasuk Adis) */
 DIVS.forEach(d=>{const g=desks[d.id].group;bx(2.5,.07,.05,d.color,0,.93,.63,g)});
 /* --- jendela: kaca + mullion grid besi hitam (bingkai lama sudah dihitamkan) --- */
 function windowDress(x,z,ry){const g=new THREE.Group();g.position.set(x,3.9,z);g.rotation.y=ry;scene.add(g);
@@ -740,6 +752,9 @@ box(.68,.08,.5,div.hairC,0,1.94,.55,body)}
 else if(div.hair==='hood'){const h=sph(.66,div.hairC,0,1.76,-.12,body);h.scale.set(1,1.08,1);
 const face=sph(.54,div.skin,0,1.74,.13,body);face.scale.set(.88,.95,.8);
 sph(.075,0x1a1a1a,-.19,1.8,.58,body);sph(.075,0x1a1a1a,.19,1.8,.58,body)}
+else if(div.hair==='ponytail'){const h=sph(.62,div.hairC,0,1.9,-.1,body);h.scale.set(1,.95,1);
+const tail=cyl(.13,.2,.95,div.hairC,0,1.55,-.62,body);tail.rotation.x=.28;
+sph(.16,div.color,0,2.08,-.5,body)}
 else{const h=sph(.6,div.hairC,0,1.9,-.06,body);h.scale.y=.78}
 function limb(x,y,c,len,r){const p=new THREE.Group();p.position.set(x,y,0);body.add(p);
 const m=cyl(r,r*.85,len,c,0,-len/2,0,p);sph(r*1.05,div.skin,0,-len,0,p);return p}
@@ -762,7 +777,7 @@ function headingDesk(p){return !!(p.target&&p.target.act==='kerja')}
    berhasil dimuat, dan kembali tampil bila muat gagal / ?glb=off.
    State kantor lama (mode/act/pathfinding) tidak diubah; animasi GLB
    hanya mengikuti state itu. */
-const GLB_FILES={maya:'models/karyawan-maya.gltf',umar:'models/karyawan-umar.gltf',dian:'models/karyawan-dian.gltf',flip:'models/karyawan-tegar.gltf',ines:'models/karyawan-ines.gltf',novel:'models/karyawan-novel.gltf',pandir:'models/karyawan-pandir.gltf',gita:'models/karyawan-gita.gltf',rizki:'models/karyawan-rizki.gltf',sinta:'models/karyawan-sinta.gltf'};
+const GLB_FILES={maya:'models/karyawan-maya.gltf',umar:'models/karyawan-umar.gltf',dian:'models/karyawan-dian.gltf',flip:'models/karyawan-tegar.gltf',ines:'models/karyawan-ines.gltf',novel:'models/karyawan-novel.gltf',pandir:'models/karyawan-pandir.gltf',gita:'models/karyawan-gita.gltf',rizki:'models/karyawan-rizki.gltf',sinta:'models/karyawan-sinta.gltf',adis:'models/karyawan-adis.gltf'};
 const glbEnabled=new URLSearchParams(location.search).get('glb')!=='off';
 window.__kantorStats={glb:false,glbCount:0,calls:0,triangles:0};
 function glbDesired(p){
@@ -953,7 +968,7 @@ function makeCat(name,c1,c2){
 }
 
 
-/* meja rapat oval tengah (6 kursi fungsi spot rapat) + slot cadangan divisi 11-12 */
+/* meja rapat oval tengah (6 kursi fungsi spot rapat) + slot cadangan divisi 12 (11 kini meja Adis) */
 (function(){
 const top=cyl(1,1,.14,0x9a6a3a,0,1.02,.6);top.scale.set(2.95,1,1.72);
 const rim=cyl(1.02,1.02,.07,0xF05A00,0,.94,.6);rim.scale.set(2.95,1,1.72);
@@ -964,7 +979,7 @@ cyl(.34,.44,.92,0x1f242b,0,.46,.6);
   cyl(.05,.05,.55,0x334155,0,.3,0,ch);cyl(.3,.34,.06,0x1E293B,0,.03,0,ch)});
 cyl(.13,.1,.24,0xffffff,-1.1,1.225,.35);cyl(.13,.1,.24,0x06B6D4,1.15,1.225,.9);
 box(.85,.05,.6,0x243447,.1,1.135,.55);
-/* ruang cadangan divisi 11-12 tetap ada secara susunan, tanpa penanda visual di lantai (keputusan Datuk 22 Des 18.13) */
+/* ruang cadangan divisi 12 tetap ada secara susunan; slot 11 terisi meja Adis, tanpa penanda visual di lantai (keputusan Datuk 22 Des 18.13) */
 })();
 const cats=[makeCat('Bara',0xf59e0b,0xb45309),makeCat('Embun',0x9aa7b8,0x64748b)];
 cats[0].g.position.set(3.7,0,6.35);cats[1].g.position.set(5.9,0,7.75);/* kucing selalu di lantai (y=0), bukan di cat tree */
@@ -993,16 +1008,16 @@ const spots=[
 const obstacles=[
 {x:-9.7,z:-7.0,w:2.7,d:1.5},{x:-6.5,z:-7.0,w:2.7,d:1.5},{x:8.4,z:-7.1,w:2.7,d:1.5},
 {x:-11.65,z:-3.6,w:1.6,d:2.7},{x:-11.65,z:-0.3,w:1.6,d:2.7},{x:-11.65,z:3.0,w:1.6,d:2.7},
-{x:11.25,z:-5.6,w:1.6,d:2.7},{x:11.25,z:-2.4,w:1.6,d:2.7},{x:11.25,z:0.8,w:1.6,d:2.7},{x:11.25,z:4.0,w:1.6,d:2.7},
+{x:11.25,z:-5.6,w:1.6,d:2.7},{x:11.25,z:-2.4,w:1.6,d:2.7},{x:11.25,z:0.8,w:1.6,d:2.7},{x:11.25,z:4.0,w:1.6,d:2.7},{x:-11.65,z:6.6,w:1.6,d:2.7},
 {x:0,z:.6,w:6.1,d:3.7},{x:-3.45,z:7.15,w:7.2,d:1.6},{x:-3.45,z:5.95,w:1.9,d:1.0},
 {x:8.7,z:4.95,w:2.9,d:1.3},{x:8.7,z:7.05,w:2.6,d:.7},{x:-3.6,z:-8.25,w:3.5,d:1.0},{x:4.7,z:7.15,w:2.6,d:1.9},
-{x:-11.9,z:8.0,w:1,d:1},{x:-.2,z:8.05,w:.9,d:.9},{x:12.0,z:-8.0,w:.9,d:.9}];
+{x:-9.6,z:8.05,w:.9,d:.9},{x:-.2,z:8.05,w:.9,d:.9},{x:12.0,z:-8.0,w:.9,d:.9}];
 const RAD=.46;
 /* zona larangan aktivitas: belakang monitor/meja kerja + dinding sisi.
    Karakter hanya boleh masuk untuk duduk di kursinya sendiri (leg seat). */
 const noGo=[
 {x:0,z:-7.55,w:25.3,d:2.1},
-{x:-11.95,z:-0.3,w:1.7,d:10.6},
+{x:-11.95,z:1.5,w:1.7,d:14.2}, /* belakang meja kiri termasuk Adis slot 11 */
 {x:11.95,z:-0.8,w:1.7,d:13.0}];  /* belakang meja Sinta dinding kanan */
 function inNoGo(x,z,pad){pad=pad||0;
 return noGo.some(o=>Math.abs(x-o.x)<o.w/2+pad&&Math.abs(z-o.z)<o.d/2+pad)}
@@ -1554,7 +1569,7 @@ document.getElementById('bFull').addEventListener('click',()=>send('click_fullsc
 document.getElementById('pills').addEventListener('click',e=>{
 const b=e.target.closest('button');if(!b||!b.id.startsWith('pill-'))return;
 const id=b.id.slice(5);
-if(['maya','umar','dian','flip','ines','novel','pandir','gita','rizki','sinta'].includes(id))
+if(['maya','umar','dian','flip','ines','novel','pandir','gita','rizki','sinta','adis'].includes(id))
 send('click_division',id)});
 })();
 </script></body></html>

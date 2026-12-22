@@ -1,1 +1,104 @@
-{"divisions": [{"id": "maya", "name": "Maya", "role": "ASPRI", "color": "#EC4899", "status": "santai", "activity": "Lagi santai terima laporan gabungan Umar, boleh audit langsung ke divisi bila butuh", "teams": 2}, {"id": "umar", "name": "Umar", "role": "CEO · Kepala Seluruh Divisi", "color": "#FF7900", "status": "santai", "activity": "CEO kepala seluruh divisi, lagi santai pantau kantor", "teams": 0}, {"id": "dian", "name": "Dian", "role": "Kepala Divisi E-book", "color": "#9F1239", "status": "santai", "activity": "16 tim e-book + 2 tim video Dian, produksi harian dijeda, lagi santai", "teams": 18}, {"id": "flip", "name": "Tegar", "role": "Flip the Tag", "color": "#EF4444", "status": "santai", "activity": "Upload baru stop s.d. 5 Januari, analisis jalan, lagi santai", "teams": 10}, {"id": "ines", "name": "Ines", "role": "Temuin Insight", "color": "#06B6D4", "status": "kerja", "activity": "Lagi kerja paralel klip campaign di meja", "teams": 5}, {"id": "novel", "name": "Novel", "role": "Divisi Novel", "color": "#8B5CF6", "status": "santai", "activity": "Bab 14 sudah terpublish, lagi santai", "teams": 3}, {"id": "pandir", "name": "Pandir", "role": "Kreator CapCut", "color": "#EAB308", "status": "santai", "activity": "Belajar editing cinematic putaran 16 beres, lagi santai", "teams": 0}, {"id": "gita", "name": "Gita", "role": "Divisi GitHub", "color": "#8957E5", "status": "santai", "activity": "Dua monitor meja Ines beres live, lagi santai", "teams": 5}, {"id": "rizki", "name": "Rizki", "role": "Divisi Operasional & Keuangan", "color": "#059669", "status": "santai", "activity": "Laporan pagi beres, lagi santai pantau uang", "teams": 2}, {"id": "sinta", "name": "Sinta", "role": "Divisi Strategi Marketing", "color": "#2563EB", "status": "kerja", "activity": "Divisi baru, lagi kerja di meja promosi produk pertama Tim Clipper AI", "teams": 5}], "updated_at": "2026-12-22T16:08:14+07:00"}
+{
+ "divisions": [
+  {
+   "id": "maya",
+   "name": "Maya",
+   "role": "ASPRI",
+   "color": "#EC4899",
+   "status": "kerja",
+   "activity": "Lagi kerja di meja, urus naskah video jualan kantor 3D rekam layar nyata dan saring keputusan buat Datuk satu pintu",
+   "teams": 2
+  },
+  {
+   "id": "umar",
+   "name": "Umar",
+   "role": "CEO · Kepala Seluruh Divisi",
+   "color": "#FF7900",
+   "status": "kerja",
+   "activity": "Lagi kerja di meja, pimpin semua divisi cari uang dan saring keputusan buat Datuk",
+   "teams": 0
+  },
+  {
+   "id": "dian",
+   "name": "Dian",
+   "role": "Kepala Divisi E-book",
+   "color": "#9F1239",
+   "status": "kerja",
+   "activity": "Lagi kerja di meja, video klepon rombak sudah live Facebook, produksi e-book tetap dijeda",
+   "teams": 18
+  },
+  {
+   "id": "flip",
+   "name": "Tegar",
+   "role": "Flip the Tag",
+   "color": "#EF4444",
+   "status": "kerja",
+   "activity": "Lagi kerja di meja, analisis channel buat rekomendasi 5 Januari, upload baru tetap stop",
+   "teams": 10
+  },
+  {
+   "id": "ines",
+   "name": "Ines",
+   "role": "Temuin Insight",
+   "color": "#06B6D4",
+   "status": "kerja",
+   "activity": "Lagi kerja di meja, campaign clipper paralel jalan, QC video promosi dan submit Ternak Klip menunggu screenshot",
+   "teams": 5
+  },
+  {
+   "id": "novel",
+   "name": "Novel",
+   "role": "Divisi Novel",
+   "color": "#8B5CF6",
+   "status": "kerja",
+   "activity": "Lagi kerja di meja, bab 16 novel terbit hari ini, kontrak eksklusif masih ditunggu",
+   "teams": 3
+  },
+  {
+   "id": "pandir",
+   "name": "Pandir",
+   "role": "Kreator CapCut",
+   "color": "#EAB308",
+   "status": "kerja",
+   "activity": "Lagi kerja di meja, perbaiki video jualan Tim Clipper AI yang ditolak QC dan siap edit video kantor 3D",
+   "teams": 0
+  },
+  {
+   "id": "gita",
+   "name": "Gita",
+   "role": "Divisi GitHub",
+   "color": "#7C3AED",
+   "status": "kerja",
+   "activity": "Lagi kerja di meja, beresin hambatan teknis etalase dan sinkron status kantor",
+   "teams": 5
+  },
+  {
+   "id": "rizki",
+   "name": "Rizki",
+   "role": "Divisi Operasional & Keuangan",
+   "color": "#14532D",
+   "status": "kerja",
+   "activity": "Lagi kerja di meja, rangkum rencana uang semua divisi dan pantau kas",
+   "teams": 2
+  },
+  {
+   "id": "sinta",
+   "name": "Sinta",
+   "role": "Divisi Strategi Marketing",
+   "color": "#2563EB",
+   "status": "kerja",
+   "activity": "Lagi kerja di meja, promosi produk live jalan, link bio tiga produk terpasang, video Tim Clipper AI menunggu perbaikan QC",
+   "teams": 5
+  },
+  {
+   "id": "adis",
+   "name": "Adis",
+   "role": "Divisi Meta Ads",
+   "color": "#C026D3",
+   "status": "kerja",
+   "activity": "Lagi kerja di meja, siapkan paket kampanye pertama bundel e-book, tanpa pengeluaran sebelum ACC Datuk",
+   "teams": 4
+  }
+ ],
+ "updated_at": "2026-12-22T23:38:18+07:00"
+}
