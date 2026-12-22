@@ -1,0 +1,26 @@
+{
+ "name": "Kantor Virtual TEMUIN.ID",
+ "short_name": "TEMUIN.ID",
+ "description": "Kantor Virtual TEMUIN.ID — 9 divisi, 45 tim",
+ "lang": "id",
+ "start_url": ".",
+ "scope": ".",
+ "display": "fullscreen",
+ "orientation": "any",
+ "background_color": "#0b1e3a",
+ "theme_color": "#0b1e3a",
+ "icons": [
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  },
+  {
+   "src": "icon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "maskable"
+  }
+ ]
+}
