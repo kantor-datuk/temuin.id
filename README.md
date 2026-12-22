@@ -109,3 +109,20 @@ platform clipper baru, divisi GitHub Gita WAJIB langsung:
 3. Push repo `kantor-datuk/temuin.id`, verifikasi live
    https://kantor-datuk.github.io/temuin.id/ dan Space pribadi sama,
    QC visual ukuran HP (logo baru tampil utuh dalam rotasi).
+
+## Divisi Strategi Marketing — Sinta (ACC Datuk 22 Des 2026 16.01 WIB)
+
+Kantor kini 10 tampil total 50 tim: Maya 2, Umar 0, Dian 18, Tegar 10,
+Ines 5, Novel 3, Pandir 0, Gita 5, Rizki 2, Sinta 5. Sinta kepala
+Divisi Strategi Marketing (5 tim: Riset Pasar & Kompetitor; Funnel &
+Penawaran; Konten Promosi; Iklan & Distribusi; Analisa & Optimasi) di
+bawah Umar CEO. Karakter GLB identitas sendiri: sleek bob layer cokelat
+gelap belah samping, tanpa rona pipi, outfit kasual rapi biru royal
+(`models/karyawan-sinta.gltf`, generator `sleek_bob` + `blush: False`).
+Meja sendiri di dinding kanan bawah dapur; monitor saat kerja animasi
+funnel marketing + grafik penjualan, saat santai/kosong layar hitam logo
+Temuin Insight sama seperti monitor lain. Header, pil, kartu, layar
+presentasi, dan papan tugas menyebut 10 divisi/50 tim; endpoint status
+dan `status.json` memuat baris Sinta 5 tim (total 50). Strip pengumuman,
+info, fullscreen, pencatat pengunjung, sinkron status, dan monitor
+Gita/Pandir/Ines tidak diubah.

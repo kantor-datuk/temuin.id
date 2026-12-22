@@ -225,7 +225,7 @@ class Mesh:
 HAIR_STYLES_FEMALE = ["long_layered", "korean", "bob", "short_bob",
                       "wolf_cut", "butterfly", "wavy_curly", "ponytail",
                       "high_ponytail", "half_up", "shaggy", "straight_bangs",
-                      "edgy_short"]
+                      "edgy_short", "sleek_bob"]
 HAIR_STYLES_MALE = ["classic", "two_block", "textured_crop", "mullet",
                     "middle_part", "comma", "messy_fringe", "undercut",
                     "low_fade", "taper_fade", "wavy_curly_m",
@@ -377,6 +377,34 @@ def build_hair(m, cfg, hair):
         cap(cy=1.88, rx=0.63, ry=0.60, rz=0.57)
         fringe([(-0.26, 0.23), (0.02, 0.24), (0.28, 0.22)], cy=2.18)
         side_strands(ln, n=2, r0=0.135, x0=0.52); back_strands(ln - 0.04, n=5, r0=0.12)
+    elif style == "sleek_bob":             # Sinta: bob sleek layer belah samping
+        # Identitas Sinta (ACC Datuk 22 Des 2026 16.01 WIB): sleek bob
+        # layer cokelat gelap, belah samping, ujung rapi setinggi rahang/
+        # bahu; beda dari wolf Ines, long Gita, butterfly Maya, hijab Dian.
+        cap(cy=1.90, cz=-0.14, rx=0.62, ry=0.58, rz=0.56)
+        # poni samping menyapu dari belah kiri ke kanan, wajah tetap bebas:
+        # massa pipih miring (bukan tabung, ujung tabung jadi bola di dahi)
+        m.ellipsoid(1, (0.04, 2.23, 0.31), (0.46, 0.14, 0.19),
+                    shade(hair, 1.05), H, region="hair", seg_u=15, seg_v=10,
+                    rot=(0.32, 0, -0.16))
+        m.ellipsoid(1, (-0.43, 2.10, 0.15), (0.14, 0.20, 0.15),
+                    shade(hair, 1.02), H, region="hair", seg_u=12, seg_v=10,
+                    rot=(0.25, 0, 0.18))
+        for sgn in (-1, 1):
+            # layer sisi lurus sleek, kanan sedikit lebih panjang (asimetris halus)
+            ln = 1.34 if sgn > 0 else 1.42
+            for k in range(3):
+                x = (0.53 + k * 0.045) * sgn; z = -0.02 - k * 0.14
+                m.tube(1, [(x * 0.92, 2.04, z + 0.08), (x, 1.74, z),
+                           (x * 0.99, ln + 0.16, z - 0.01),
+                           (x * 0.94, ln, z + 0.02)],
+                       0.115 - k * 0.016, 0.052, shade(hair, 0.95 + k * 0.045),
+                       H, region="hair", radial=8)
+        back_strands(1.36, n=5, r0=0.12)
+        # jepit kecil emas di sisi belah (aksesoris identitas)
+        m.ellipsoid(2, (-0.40, 2.18, 0.34), (0.07, 0.028, 0.03),
+                    hexrgb("#f2c14e"), H, region="acc", seg_u=10, seg_v=8,
+                    rot=(0, 0, 0.5))
     elif style == "wolf_cut":              # layer shaggy, ekor tipis
         cap(cy=1.96, ry=0.52)
         fringe([(-0.32, 0.20), (-0.10, 0.21), (0.14, 0.21), (0.34, 0.19)],
@@ -600,8 +628,9 @@ def build_character(cfg):
         m.tube(1, [(ex - 0.11 * sgn, 2.005, 0.46), (ex, 2.04, 0.485),
                    (ex + 0.11 * sgn, 2.00, 0.455)], 0.030, 0.025, shade(hair, 0.8),
                W("Head"), region="hair", radial=7)  # alis
-        m.ellipsoid(0, (0.345 * sgn, 1.63, 0.43), (0.13, 0.078, 0.05),
-                    hexrgb("#ef8f8f"), W("Head"), region="skin", seg_u=10, seg_v=8, ao=0.96)
+        if cfg.get("blush", True):  # Sinta tanpa rona pipi (cfg blush=False)
+            m.ellipsoid(0, (0.345 * sgn, 1.63, 0.43), (0.13, 0.078, 0.05),
+                        hexrgb("#ef8f8f"), W("Head"), region="skin", seg_u=10, seg_v=8, ao=0.96)
     m.ellipsoid(0, (0, 1.695, 0.525), (0.045, 0.065, 0.045), shade(skin, 0.94),
                 W("Head"), region="skin", seg_u=10, seg_v=8)  # hidung
     m.tube(0, [(-0.10, 1.59, 0.475), (-0.05, 1.54, 0.505), (0, 1.53, 0.515),
@@ -854,11 +883,11 @@ def build_gltf(mesh, cfg, atlas_png, atlas_size, embedded_image_uri=None):
 
     mats = [
         {"name": "KainKulit", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0},
-         "metallicFactor": 0.0, "roughnessFactor": 0.86}, "doubleSided": True}},
+         "metallicFactor": 0.0, "roughnessFactor": 0.86}, "doubleSided": True},
         {"name": "RambutMata", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0},
-         "metallicFactor": 0.0, "roughnessFactor": 0.62}, "doubleSided": True}},
+         "metallicFactor": 0.0, "roughnessFactor": 0.62}, "doubleSided": True},
         {"name": "Aksesoris", "pbrMetallicRoughness": {"baseColorTexture": {"index": 0},
-         "metallicFactor": 0.05, "roughnessFactor": 0.55}, "doubleSided": True}},
+         "metallicFactor": 0.05, "roughnessFactor": 0.55}, "doubleSided": True},
     ]
     image = {"mimeType": "image/png", "name": "atlas"}
     if image_view is not None: image["bufferView"] = image_view
@@ -947,6 +976,11 @@ CONFIGS = [
      "skin": "#eec39a", "hair": "#2b2118", "iris": "#2b1a12", "main": "#14532d",
      "dark": "#0b3d20", "inner": "#ecfdf5", "pants": "#1f2937", "shoe": "#26303c",
      "tie": "#f59e0b", "glasses": False},
+    {"id": "sinta", "file": "karyawan-sinta", "name": "Sinta", "gender": "female",
+     "hair_style": "sleek_bob", "blush": False,
+     "skin": "#f0c297", "hair": "#2e1a10", "iris": "#3b2314", "main": "#2563eb",
+     "dark": "#1e40af", "inner": "#ffffff", "pants": "#e7ddcb", "shoe": "#26303c",
+     "glasses": False},
 ]
 
 if __name__ == "__main__":
