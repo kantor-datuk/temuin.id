@@ -126,3 +126,18 @@ presentasi, dan papan tugas menyebut 10 divisi/50 tim; endpoint status
 dan `status.json` memuat baris Sinta 5 tim (total 50). Strip pengumuman,
 info, fullscreen, pencatat pengunjung, sinkron status, dan monitor
 Gita/Pandir/Ines tidak diubah.
+
+Susun kantor baru (ACC Datuk 22 Des 2026 16.31 WIB): ruangan
+diperlebar ±15% (25,3×17,25), 10 divisi total 50 tim termasuk
+Sinta Strategi Marketing 5 tim. Klaster kiri produksi konten
+(Ines–Pandir–Tegar), klaster kanan jualan (Dian–Sinta–Rizki),
+eksekutif Maya–Umar belakang kiri, Novel pojok tenang, Gita
+dinding kanan belakang. Meja rapat oval tengah dengan 6 kursi
+berfungsi sebagai spot duduk rapat/diskusi karakter santai
+(sandaran sisi luar, menghadap meja). Foto Datuk di dinding
+belakang samping jendela depan Maya (tidak tertutup rak buku),
+jam dinding fungsional WIB di dinding kiri depan Pandir.
+Slot cadangan divisi 11–12 ditandai outline lantai pojok depan.
+Manifest PWA 10 divisi 50 tim; tidak ada service worker, index
+memakai meta no-cache (cache GitHub Pages maks ±10 menit,
+tutup-buka aplikasi untuk update).
