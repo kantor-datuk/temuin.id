@@ -780,7 +780,7 @@ if(prev&&prev!==next)prev.fadeOut(.38);
 g.current=want}
 if(g.actions.walking)g.actions.walking.setEffectiveTimeScale(
 Math.max(.55,Math.min(1.35,(p.speed||1.4)/1.55)));
-const targetY=want==='typing'?.16:(want==='sitting'?.29:0);/* pantat/pelvis bawah duduk 0,48+offset: sofa 0,77 napak bantalan 0,81 (tenggelam lembut 0,04), typing 0,64 napak dudukan kursi 0,685, tangan pas keyboard */
+const targetY=want==='typing'?.16:(want==='sitting'?(p.act==='rapat'?.16:.29):0);/* pantat duduk 0,48+offset: rapat 0,64 napak dudukan bangku 0,66, sofa 0,77 napak bantalan 0,81, typing 0,64 napak kursi 0,685. Dulu rapat ikut lift sofa 0,29 jadi melayang 0,11 di atas bangku (bug Datuk 22 Des 18.59) */
 g.root.position.y+=(targetY-g.root.position.y)*Math.min(1,dt*5);
 g.mixer.update(dt)}
 if(glbEnabled&&THREE.GLTFLoader&&THREE.SkeletonUtils){
@@ -960,8 +960,8 @@ const rim=cyl(1.02,1.02,.07,0xF05A00,0,.94,.6);rim.scale.set(2.95,1,1.72);
 cyl(.34,.44,.92,0x1f242b,0,.46,.6);
 [[-2.2,-1.35],[0,-1.55],[2.2,-1.35],[-2.2,2.55],[0,2.75],[2.2,2.55]].forEach((p,i)=>{
   const ch=new THREE.Group();ch.position.set(p[0],0,p[1]);ch.rotation.y=i<3?Math.PI:0;scene.add(ch); /* sandaran sisi luar, dudukan menghadap meja (koreksi Datuk) */
-  box(.72,.12,.66,i%2?0xF05A00:0x14532D,0,.6,0,ch);box(.72,.85,.12,i%2?0xF05A00:0x14532D,0,1.1,.32,ch);
-  cyl(.05,.05,.55,0x334155,0,.3,0,ch)});
+  box(.78,.12,.7,i%2?0xF05A00:0x14532D,0,.6,0,ch); /* bangku rapat tanpa sandaran (Datuk 22 Des 18.59) */
+  cyl(.05,.05,.55,0x334155,0,.3,0,ch);cyl(.3,.34,.06,0x1E293B,0,.03,0,ch)});
 cyl(.13,.1,.24,0xffffff,-1.1,1.225,.35);cyl(.13,.1,.24,0x06B6D4,1.15,1.225,.9);
 box(.85,.05,.6,0x243447,.1,1.135,.55);
 /* ruang cadangan divisi 11-12 tetap ada secara susunan, tanpa penanda visual di lantai (keputusan Datuk 22 Des 18.13) */
