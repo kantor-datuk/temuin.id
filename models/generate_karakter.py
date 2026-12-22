@@ -379,31 +379,59 @@ def build_hair(m, cfg, hair):
         side_strands(ln, n=2, r0=0.135, x0=0.52); back_strands(ln - 0.04, n=5, r0=0.12)
     elif style == "sleek_bob":             # Sinta: bob sleek layer belah samping
         # Identitas Sinta (ACC Datuk 22 Des 2026 16.01 WIB): sleek bob
-        # layer cokelat gelap, belah samping, ujung rapi setinggi rahang/
-        # bahu; beda dari wolf Ines, long Gita, butterfly Maya, hijab Dian.
+        # SOFT LAYERED PREMIUM setara upgrade finalisasi 9 kepala divisi:
+        # lapisan organik bertumpuk beda rona/ukuran (bukan cap helm +
+        # massa poni tunggal versi awal 8.406 tri, di bawah rentang
+        # upgrade 9.254-12.238 tri — ditegur Datuk 22 Des 16.17 WIB).
         cap(cy=1.90, cz=-0.14, rx=0.62, ry=0.58, rz=0.56)
-        # poni samping menyapu dari belah kiri ke kanan, wajah tetap bebas:
-        # massa pipih miring (bukan tabung, ujung tabung jadi bola di dahi)
-        m.ellipsoid(1, (0.04, 2.23, 0.31), (0.46, 0.14, 0.19),
-                    shade(hair, 1.05), H, region="hair", seg_u=15, seg_v=10,
-                    rot=(0.32, 0, -0.16))
-        m.ellipsoid(1, (-0.43, 2.10, 0.15), (0.14, 0.20, 0.15),
-                    shade(hair, 1.02), H, region="hair", seg_u=12, seg_v=10,
-                    rot=(0.25, 0, 0.18))
+        # lapisan mahkota: lock ellipsoid tumpang tindih mengikuti tengkorak
+        for fx, fy, fz, rx, ry, rz, sh, tilt in [
+                (-0.34, 2.24, 0.10, 0.26, 0.17, 0.24, 1.06, 0.30),
+                (-0.10, 2.30, 0.06, 0.28, 0.18, 0.26, 1.03, 0.22),
+                (0.16, 2.29, 0.04, 0.27, 0.18, 0.25, 1.00, 0.16),
+                (0.38, 2.22, 0.00, 0.24, 0.17, 0.23, 0.97, 0.10),
+                (-0.22, 2.26, -0.22, 0.27, 0.18, 0.24, 0.99, 0.05),
+                (0.08, 2.28, -0.24, 0.28, 0.18, 0.25, 0.96, 0.02),
+                (0.34, 2.20, -0.24, 0.25, 0.17, 0.23, 0.93, -0.04)]:
+            m.ellipsoid(1, (fx, fy, fz), (rx, ry, rz), shade(hair, sh), H,
+                        region="hair", seg_u=14, seg_v=11,
+                        rot=(0.30, 0, tilt))
+        # poni samping menyapu dari belah kiri: 3 lock terpisah, bukan
+        # satu massa pipih; wajah tetap bebas
+        for fx, fy, w, sh, tilt in [(-0.30, 2.20, 0.20, 1.07, 0.28),
+                                    (-0.02, 2.24, 0.24, 1.05, 0.10),
+                                    (0.28, 2.20, 0.21, 1.02, -0.12)]:
+            m.ellipsoid(1, (fx, fy, 0.31), (w, 0.15, 0.19),
+                        shade(hair, sh), H, region="hair",
+                        seg_u=14, seg_v=11, rot=(0.34, 0, tilt))
+        m.ellipsoid(1, (-0.45, 2.08, 0.16), (0.15, 0.22, 0.16),
+                    shade(hair, 1.03), H, region="hair", seg_u=13, seg_v=11,
+                    rot=(0.25, 0, 0.20))
         for sgn in (-1, 1):
-            # layer sisi lurus sleek, kanan sedikit lebih panjang (asimetris halus)
-            ln = 1.34 if sgn > 0 else 1.42
-            for k in range(3):
-                x = (0.53 + k * 0.045) * sgn; z = -0.02 - k * 0.14
-                m.tube(1, [(x * 0.92, 2.04, z + 0.08), (x, 1.74, z),
-                           (x * 0.99, ln + 0.16, z - 0.01),
-                           (x * 0.94, ln, z + 0.02)],
-                       0.115 - k * 0.016, 0.052, shade(hair, 0.95 + k * 0.045),
-                       H, region="hair", radial=8)
-        back_strands(1.36, n=5, r0=0.12)
+            # layer sisi sleek 4 lapis, kanan sedikit lebih panjang
+            ln = 1.32 if sgn > 0 else 1.40
+            for k in range(4):
+                x = (0.52 + k * 0.042) * sgn; z = 0.04 - k * 0.13
+                m.tube(1, [(x * 0.92, 2.06, z + 0.08), (x, 1.76, z),
+                           (x * 0.99, ln + 0.18, z - 0.01),
+                           (x * 0.93, ln - k * 0.015, z + 0.02)],
+                       0.118 - k * 0.015, 0.050, shade(hair, 0.95 + k * 0.04),
+                       H, region="hair", radial=10)
+            # layer dalam membingkai pipi, lebih terang
+            m.tube(1, [(0.44 * sgn, 2.02, 0.20), (0.54 * sgn, 1.74, 0.16),
+                       (0.53 * sgn, 1.48, 0.14)],
+                   0.085, 0.045, shade(hair, 1.06), H,
+                   region="hair", radial=9)
+        # belakang 6 lapis ujung rapi setinggi rahang/bahu
+        for k in range(6):
+            x = -0.40 + k * 0.16
+            m.tube(1, [(x, 2.10, -0.40), (x * 1.08, 1.74, -0.52),
+                       (x * 1.04, 1.50, -0.48), (x * 0.94, 1.34, -0.40)],
+                   0.112, 0.048, shade(hair, 0.90 + k * 0.035), H,
+                   region="hair", radial=10)
         # jepit kecil emas di sisi belah (aksesoris identitas)
-        m.ellipsoid(2, (-0.40, 2.18, 0.34), (0.07, 0.028, 0.03),
-                    hexrgb("#f2c14e"), H, region="acc", seg_u=10, seg_v=8,
+        m.ellipsoid(2, (-0.40, 2.18, 0.36), (0.075, 0.030, 0.032),
+                    hexrgb("#f2c14e"), H, region="acc", seg_u=12, seg_v=9,
                     rot=(0, 0, 0.5))
     elif style == "wolf_cut":              # layer shaggy, ekor tipis
         cap(cy=1.96, ry=0.52)
