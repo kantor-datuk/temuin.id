@@ -55,6 +55,12 @@ Pantau Uang & Claim, Laporan & Tenggat. Kepala divisi Flip the Tag
 bernama Tegar di kantor/chat (keputusan Datuk 22 Des 2026 01.11 WIB);
 channel/brand tetap Flip the Tag.
 
+Tambahan struktur (Datuk 22 Des 2026 13.15 WIB): seluruh kepala
+divisi berada di bawah pantauan Umar sebagai CEO. Maya menerima
+laporan gabungan dari Umar, tanpa perlu mengecek satu per satu
+divisi; Maya tetap boleh mengecek/audit langsung ke divisi bila
+butuh.
+
 Finalisasi visual (ACC Datuk 22 Des 2026 02.03 WIB): 9 kepala divisi
 anatomi smooth + outfit kasual + rambut identitas (Dian hijab klasik
 masker kacamata, Tegar messy fringe, Rizki short textured), ruang
@@ -65,3 +71,41 @@ mengamati/tidur meringkuk/berjalan. Three.js r128, pathfinding,
 aktivitas, 4 animasi, reservasi, zona larangan, endpoint + fallback
 status.json, fallback ?glb=off dipertahankan. Android fisik belum
 diuji Datuk.
+
+## Monitor Ines — logo platform clipper (perintah Datuk 22 Des 2026 13.00 WIB)
+
+Meja Ines dua monitor seperti Pandir: kanan horizontal animasi edit
+video, kiri vertikal logo PNG resmi platform clipper yang sudah
+terhubung/terdaftar tampil bergantian (fade halus, ±3 detik per logo,
+logo utuh tidak kepotong, latar kontras per logo). Meja tidak dipakai:
+kedua monitor layar hitam logo Temuin Insight resmi, sama seperti
+monitor lain. Platform awal: Lynk.id, CliperClip, Konten.com,
+Ternak Klip, Wefluence (Wefluence pendaftaran diterima, menunggu
+persetujuan per cek 22 Des 01.13 WIB).
+
+Sumber logo (aset resmi, tidak digambar ulang): Konten.com dari
+`konten.com/images/logo.webp` (dikonversi format ke PNG), Ternak Klip
+dari `ternakklip.com/brand/logo-black.png`, Wefluence dari
+`wefluence.id/aset/wefluence-tanda-hitam-512.png`, Lynk.id logo resmi
+yang terdaftar di aplikasi Google OAuth lynk.id (situs lynk.id menolak
+unduhan bot 403), CliperClip favicon resmi cliperclip.com 256px lewat
+layanan favicon Google (unduhan langsung ke cliperclip.com ditutup
+server). File PNG disimpan di `assets/clipper/` dan ditanam base64 di
+`index.html` karena push GitHub connector hanya menerima teks UTF-8.
+
+### Auto-tambah platform baru (wajib, tanpa menunggu perintah Datuk)
+
+Rotasi membaca satu array data-driven `CLIPPER_PLATFORMS` di
+`index.html` (publik) dan daftar setara di Space pribadi
+`kantor-virtual-temuin-id`. Setiap Ines mendaftar/terhubung ke
+platform clipper baru, divisi GitHub Gita WAJIB langsung:
+
+1. Ambil logo PNG resmi dari situs resmi platform baru (logo header/
+   favicon resolusi layak; dilarang menggambar/meniru logo sendiri,
+   dilarang logo dari situs agregator tak jelas).
+2. Simpan file di `assets/clipper/logo-<platform>.png` (publik) dan
+   aset Space, tambah 1 entri `{name, bg, dark, src}` ke
+   `CLIPPER_PLATFORMS` + daftar Space — tanpa mengubah logika animasi.
+3. Push repo `kantor-datuk/temuin.id`, verifikasi live
+   https://kantor-datuk.github.io/temuin.id/ dan Space pribadi sama,
+   QC visual ukuran HP (logo baru tampil utuh dalam rotasi).
