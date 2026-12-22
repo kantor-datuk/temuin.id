@@ -42,15 +42,18 @@ memakai karakter glTF skeletal identitas berbeda (gaya rambut,
 warna, kacamata per divisi), fallback `?glb=off` tetap. Awan tepi
 dikecilkan/dijauhkan. Model pria generik live tidak diganti.
 
-Struktur tim (ACC Datuk 22 Des 2026): kantor 9 divisi total 45 tim.
-Divisi GitHub (Gita) 5 tim: Repo & Deploy, Sinkron Space–GitHub,
-Karakter & Rambut 3D, QC Visual & Regresi, Ruang & Lingkungan 3D.
-Divisi Operasional & Keuangan (baru 00.29 WIB, di bawah Umar, kepala
-divisi dipegang Umar sementara) 2 tim: Pantau Uang & Claim,
-Laporan & Tenggat. Karakter Rizki hijau tua di dinding kiri.
-Kepala divisi Flip the Tag bernama Tegar di kantor/chat
-(keputusan Datuk 22 Des 2026 01.11 WIB); channel/brand tetap
-Flip the Tag.
+Struktur final (harmonisasi jabatan ACC Datuk 22 Des 2026 12.42 WIB):
+kantor 9 tampil total 45 tim. Maya ASPRI 2 tim; Umar CEO seutuhnya
+kepala seluruh divisi, 0 tim langsung; Dian kepala Divisi E-book
+18 tim (16 tim e-book: Riset & Strategi 6, Produksi 5,
+Penjualan & Analisa 5, ditambah 2 tim video Dian); Tegar
+(Flip the Tag) 10 tim; Ines (Temuin Insight) 5 tim; Novel 3 tim;
+Pandir 0 tim; Gita (Divisi GitHub) 5 tim: Repo & Deploy,
+Sinkron Space–GitHub, Karakter & Rambut 3D, QC Visual & Regresi,
+Ruang & Lingkungan 3D; Rizki (Divisi Operasional & Keuangan) 2 tim:
+Pantau Uang & Claim, Laporan & Tenggat. Kepala divisi Flip the Tag
+bernama Tegar di kantor/chat (keputusan Datuk 22 Des 2026 01.11 WIB);
+channel/brand tetap Flip the Tag.
 
 Finalisasi visual (ACC Datuk 22 Des 2026 02.03 WIB): 9 kepala divisi
 anatomi smooth + outfit kasual + rambut identitas (Dian hijab klasik
