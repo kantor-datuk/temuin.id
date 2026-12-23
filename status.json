@@ -1,104 +1,104 @@
 {
- "divisions": [
-  {
-   "id": "maya",
-   "name": "Maya",
-   "role": "ASPRI",
-   "color": "#EC4899",
-   "status": "kerja",
-   "activity": "Lagi kerja di meja, urus naskah video jualan kantor 3D rekam layar nyata dan saring keputusan buat Datuk satu pintu",
-   "teams": 2
-  },
-  {
-   "id": "umar",
-   "name": "Umar",
-   "role": "CEO · Kepala Seluruh Divisi",
-   "color": "#FF7900",
-   "status": "kerja",
-   "activity": "Lagi kerja di meja, pimpin semua divisi cari uang dan saring keputusan buat Datuk",
-   "teams": 0
-  },
-  {
-   "id": "dian",
-   "name": "Dian",
-   "role": "Kepala Divisi E-book",
-   "color": "#9F1239",
-   "status": "kerja",
-   "activity": "Lagi kerja di meja, video klepon rombak sudah live Facebook, produksi e-book tetap dijeda",
-   "teams": 18
-  },
-  {
-   "id": "flip",
-   "name": "Tegar",
-   "role": "Flip the Tag",
-   "color": "#EF4444",
-   "status": "kerja",
-   "activity": "Lagi kerja di meja, analisis channel buat rekomendasi 5 Januari, upload baru tetap stop",
-   "teams": 10
-  },
-  {
-   "id": "ines",
-   "name": "Ines",
-   "role": "Temuin Insight",
-   "color": "#06B6D4",
-   "status": "kerja",
-   "activity": "Lagi kerja di meja, campaign clipper paralel jalan, QC video promosi dan submit Ternak Klip menunggu screenshot",
-   "teams": 5
-  },
-  {
-   "id": "novel",
-   "name": "Novel",
-   "role": "Divisi Novel",
-   "color": "#8B5CF6",
-   "status": "kerja",
-   "activity": "Lagi kerja di meja, bab 16 novel terbit hari ini, kontrak eksklusif masih ditunggu",
-   "teams": 3
-  },
-  {
-   "id": "pandir",
-   "name": "Pandir",
-   "role": "Kreator CapCut",
-   "color": "#EAB308",
-   "status": "kerja",
-   "activity": "Lagi kerja di meja, perbaiki video jualan Tim Clipper AI yang ditolak QC dan siap edit video kantor 3D",
-   "teams": 0
-  },
-  {
-   "id": "gita",
-   "name": "Gita",
-   "role": "Divisi GitHub",
-   "color": "#7C3AED",
-   "status": "kerja",
-   "activity": "Lagi kerja di meja, beresin hambatan teknis etalase dan sinkron status kantor",
-   "teams": 5
-  },
-  {
-   "id": "rizki",
-   "name": "Rizki",
-   "role": "Divisi Operasional & Keuangan",
-   "color": "#14532D",
-   "status": "kerja",
-   "activity": "Lagi kerja di meja, rangkum rencana uang semua divisi dan pantau kas",
-   "teams": 2
-  },
-  {
-   "id": "sinta",
-   "name": "Sinta",
-   "role": "Divisi Strategi Marketing",
-   "color": "#2563EB",
-   "status": "kerja",
-   "activity": "Lagi kerja di meja, promosi produk live jalan, link bio tiga produk terpasang, video Tim Clipper AI menunggu perbaikan QC",
-   "teams": 5
-  },
-  {
-   "id": "adis",
-   "name": "Adis",
-   "role": "Divisi Meta Ads",
-   "color": "#C026D3",
-   "status": "kerja",
-   "activity": "Lagi kerja di meja, siapkan paket kampanye pertama bundel e-book, tanpa pengeluaran sebelum ACC Datuk",
-   "teams": 4
-  }
- ],
- "updated_at": "2026-12-22T23:38:18+07:00"
+  "divisions": [
+    {
+      "id": "maya",
+      "name": "Maya",
+      "role": "ASPRI",
+      "color": "#EC4899",
+      "status": "kerja",
+      "activity": "Lagi kerja di meja, gelombang 1 iklan dan video Universal 3D Office Builder lolos QC menunggu ACC Datuk",
+      "teams": 2
+    },
+    {
+      "id": "umar",
+      "name": "Umar",
+      "role": "CEO · Kepala Seluruh Divisi",
+      "color": "#FF7900",
+      "status": "kerja",
+      "activity": "Lagi kerja di meja, pimpin pipeline kolaborasi divisi dan paket kampanye Adis menunggu keputusan Datuk",
+      "teams": 0
+    },
+    {
+      "id": "dian",
+      "name": "Dian",
+      "role": "Kepala Divisi E-book",
+      "color": "#9F1239",
+      "status": "kerja",
+      "activity": "Lagi kerja di meja, kebenaran produk dan cover bundel resmi buat video iklan, produksi e-book tetap dijeda",
+      "teams": 18
+    },
+    {
+      "id": "flip",
+      "name": "Tegar",
+      "role": "Flip the Tag",
+      "color": "#EF4444",
+      "status": "kerja",
+      "activity": "Lagi kerja di meja, analisis channel buat rekomendasi 5 Januari, upload baru tetap stop",
+      "teams": 10
+    },
+    {
+      "id": "ines",
+      "name": "Ines",
+      "role": "Temuin Insight",
+      "color": "#06B6D4",
+      "status": "kerja",
+      "activity": "Lagi kerja di meja, cek aturan submit Ternak Klip beres, Idol dan Pandai Gadai menunggu screenshot analitik segar, campaign clipper paralel jalan, antre upload DANA dan Reza sore ini",
+      "teams": 5
+    },
+    {
+      "id": "novel",
+      "name": "Novel",
+      "role": "Divisi Novel",
+      "color": "#8B5CF6",
+      "status": "kerja",
+      "activity": "Lagi kerja di meja, bab 17 terbit pagi ini, check-in harian sudah dicek tombolnya tidak ditemukan di web, kontrak eksklusif masih ditunggu",
+      "teams": 3
+    },
+    {
+      "id": "pandir",
+      "name": "Pandir",
+      "role": "Kreator CapCut",
+      "color": "#EAB308",
+      "status": "kerja",
+      "activity": "Lagi kerja di meja, video Universal 3D Office Builder dan gelombang 1 iklan lolos QC menunggu ACC Datuk",
+      "teams": 0
+    },
+    {
+      "id": "gita",
+      "name": "Gita",
+      "role": "Divisi GitHub",
+      "color": "#7C3AED",
+      "status": "kerja",
+      "activity": "Lagi kerja di meja, teknis iklan dan visual slot Adis, sinkron status kantor",
+      "teams": 5
+    },
+    {
+      "id": "rizki",
+      "name": "Rizki",
+      "role": "Divisi Operasional & Keuangan",
+      "color": "#14532D",
+      "status": "kerja",
+      "activity": "Lagi kerja di meja, laporan pagi selesai, pantau kas, claim, dan hitungan impas paket kampanye Adis",
+      "teams": 2
+    },
+    {
+      "id": "sinta",
+      "name": "Sinta",
+      "role": "Divisi Strategi Marketing",
+      "color": "#2563EB",
+      "status": "kerja",
+      "activity": "Lagi kerja di meja, gelombang 1 iklan dan video Universal 3D Office Builder lolos QC menunggu ACC Datuk, promosi produk live jalan",
+      "teams": 5
+    },
+    {
+      "id": "adis",
+      "name": "Adis",
+      "role": "Divisi Meta Ads",
+      "color": "#C026D3",
+      "status": "kerja",
+      "activity": "Lagi kerja di meja, lead creative iklan bundel, 3 video gelombang 1 lolos QC menunggu ACC Datuk, kampanye belum launch",
+      "teams": 4
+    }
+  ],
+  "updated_at": "2026-12-23T08:23:15+07:00"
 }
