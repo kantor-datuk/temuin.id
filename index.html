@@ -1078,7 +1078,7 @@ p.path=findPath(p.g.position.x,p.g.position.z,ax,az);
 if(p.sitSeat&&p.seatApproach)p.path.unshift({x:p.seatApproach.x,z:p.seatApproach.z,seat:true});
 p.path.push({x:s.x,z:s.z,seat:true});p.mode='walk'}
 function assign(p){const st=statusData[p.div.id].status;
-if(st==='kerja'||st==='belajar'){if(!headingDesk(p)&&!(p.act==='kerja'&&p.mode!=='walk'&&atDesk(p)))goDesk(p);return}
+if(st==='kerja'||st==='kolaborasi'||st==='belajar'){if(!headingDesk(p)&&!(p.act==='kerja'&&p.mode!=='walk'&&atDesk(p)))goDesk(p);return}
 else{const taken=people.filter(q=>q!==p&&q.target).map(q=>q.target.x+','+q.target.z);
 let free=spots.filter(s=>(!s.reservedBy||s.reservedBy===p)&&!taken.includes(s.x+','+s.z)&&
 people.every(q=>q===p||Math.hypot(q.g.position.x-s.x,q.g.position.z-s.z)>1.9));
@@ -1087,7 +1087,7 @@ gotoSpot(p,free[Math.floor(Math.random()*free.length)]||spots[0])}}
 people.forEach((p,i)=>{const d=desks[p.div.id];p.g.position.set(d.seat.x,0,d.seat.z);p.g.rotation.y=d.ry+Math.PI;p.face=d.ry+Math.PI;p.act='kerja'});/* face wajib sama: kalau tidak, idle memutar badan menjauhi monitor */
 function updatePerson(p,dt,t){p.phase+=dt*(p.mode==='walk'?3.5+(p.speed||0)*3.4:2.2);
 const st=statusData[p.div.id].status;
-if(statusLoaded){const busy=st==='kerja'||st==='belajar';
+if(statusLoaded){const busy=st==='kerja'||st==='kolaborasi'||st==='belajar';
 if(busy&&!headingDesk(p)&&!(p.act==='kerja'&&p.mode!=='walk'&&atDesk(p)))goDesk(p);
 else if(!busy&&(headingDesk(p)||(p.act==='kerja'&&p.mode!=='walk'))){p.act='santai';assign(p)}
 if(busy&&p.act==='kerja'&&p.mode!=='walk'&&atDesk(p))p.face=desks[p.div.id].ry+Math.PI}
@@ -1291,7 +1291,7 @@ function updateCat(c,dt,t){
 }
 
 /* slide presentasi + papan tugas */
-function drawPres(){const g=pres.g,w=800,h=320;const counts={kerja:0,belajar:0,santai:0};
+function drawPres(){const g=pres.g,w=800,h=320;const counts={kerja:0,kolaborasi:0,belajar:0,santai:0};
 DIVS.forEach(d=>counts[statusData[d.id].status]++);
 g.fillStyle='#10243E';g.fillRect(0,0,w,h);g.fillStyle='#FF7900';g.fillRect(0,0,w,10);
 g.textAlign='left';
@@ -1303,7 +1303,7 @@ g.fillStyle='#ffd9ad';g.font='italic 27px system-ui';
 g.fillText('TEMUIN.ID · memimpin rapat koordinasi',272,118);
 g.fillStyle='#dbe7f5';g.font='25px system-ui';
 g.fillText('Status kantor: '+DIVS.length+' divisi · '+DIVS.reduce((a,d)=>a+d.teams,0)+' tim · '+counts.kerja+' sibuk · '+
-counts.belajar+' upgrade skill · '+counts.santai+' santai',272,160);
+counts.kolaborasi+' kolaborasi · '+counts.belajar+' upgrade skill · '+counts.santai+' santai',272,160);
 g.fillStyle='#FF7900';g.font='800 26px system-ui';g.fillText('Visi',272,206);
 g.fillStyle='#fff';g.font='italic 26px system-ui';
 g.fillText('“Apa yang kamu cari, temuin di sini.”',272,240);
@@ -1316,7 +1316,7 @@ g.fillStyle='#fff';g.font='900 44px system-ui';
 g.fillText('Progres Divisi — '+d.name,86,72);
 g.fillStyle='#ffd9ad';g.font='italic 25px system-ui';
 g.fillText(d.role+' · '+(d.teams?d.teams+' tim':(d.id==='umar'?'0 tim langsung':'dikerjakan langsung'))+' · '+
-(st==='kerja'?'Lagi sibuk':st==='belajar'?'Lagi upgrade skill':'Lagi santai'),86,108);
+(st==='kerja'?'Lagi sibuk':st==='kolaborasi'?'Lagi kolaborasi':st==='belajar'?'Lagi upgrade skill':'Lagi santai'),86,108);
 /* grafik batang vertikal semua divisi + garis lengkung di atasnya */
 const gx=86,gy=292,gw=628,gh=150;
 g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=2;g.beginPath();
@@ -1324,9 +1324,9 @@ g.moveTo(gx,gy-gh);g.lineTo(gx,gy);g.lineTo(gx+gw,gy);g.stroke();
 g.strokeStyle='rgba(255,255,255,.12)';g.lineWidth=1;
 [.33,.66,1].forEach(f=>{g.beginPath();g.moveTo(gx,gy-gh*f);g.lineTo(gx+gw,gy-gh*f);g.stroke()});
 const pts=DIVS.map((o,i)=>{const os=statusData[o.id].status;
-const frac=os==='kerja'?.9:os==='belajar'?.62:.38;
+const frac=os==='kerja'?.92:os==='kolaborasi'?.68:os==='belajar'?.45:.25;
 const bw2=38,cx=gx+38+i*((gw-60)/(DIVS.length-1)),bh2=gh*frac;
-g.fillStyle=os==='kerja'?'#ef4444':os==='belajar'?'#a855f7':'#22c55e';
+g.fillStyle=os==='kerja'?'#ef4444':os==='kolaborasi'?'#f97316':os==='belajar'?'#a855f7':'#22c55e';
 if(o.id===d.id){g.shadowColor='#FF7900';g.shadowBlur=16}else g.shadowBlur=0;
 g.fillRect(cx-bw2/2,gy-bh2,bw2,bh2);g.shadowBlur=0;
 g.fillStyle=o.css;g.fillRect(cx-bw2/2,gy-bh2,bw2,7);
@@ -1345,22 +1345,22 @@ pres.tex.needsUpdate=true}
 function drawBoard(){const g=board.g,w=512,h=384;
 g.fillStyle='#fff8ec';g.fillRect(0,0,w,h);g.fillStyle='#10243E';g.font='800 36px system-ui';g.textAlign='left';
 g.fillText('Papan Tugas',28,52);
-const cols=[['kerja','#dc2626','SIBUK'],['belajar','#9333ea','UPGRADE'],['santai','#16a34a','SANTAI']];
-cols.forEach((c,i)=>{const x=28+i*162;g.fillStyle=c[1];g.fillRect(x,72,146,34);
-g.fillStyle='#fff';g.font='800 21px system-ui';g.textAlign='center';g.fillText(c[2],x+73,96);g.textAlign='left';
+const cols=[['kerja','#dc2626','SIBUK'],['kolaborasi','#ea580c','KOLABORASI'],['belajar','#9333ea','UPGRADE'],['santai','#16a34a','SANTAI']];
+cols.forEach((c,i)=>{const x=20+i*124;g.fillStyle=c[1];g.fillRect(x,72,116,34);
+g.fillStyle='#fff';g.font='800 21px system-ui';g.textAlign='center';g.fillText(c[2],x+58,96);g.textAlign='left';
 const list=DIVS.filter(d=>statusData[d.id].status===c[0]);
 const step=list.length>4?Math.min(56,238/list.length):56,ch2=step-10;
 let y=142;list.forEach(d=>{
-g.fillStyle='#fff';g.fillRect(x,y-26,146,ch2);g.strokeStyle='#e2d5bd';g.strokeRect(x,y-26,146,ch2);
+g.fillStyle='#fff';g.fillRect(x,y-26,116,ch2);g.strokeStyle='#e2d5bd';g.strokeRect(x,y-26,116,ch2);
 g.fillStyle=d.css;g.fillRect(x,y-26,8,ch2);g.fillStyle='#10243E';
 g.font='700 '+(step<40?19:23)+'px system-ui';
 g.fillText(d.name,x+16,y+(step<40?0:4));y+=step})});
 board.tex.needsUpdate=true}
 /* status + UI */
-const ST={kerja:['Lagi sibuk','#ef4444'],belajar:['Lagi upgrade skill','#a855f7'],santai:['Lagi santai','#22c55e']};
+const ST={kerja:['Lagi sibuk','#ef4444'],kolaborasi:['Lagi kolaborasi','#f97316'],belajar:['Lagi upgrade skill','#a855f7'],santai:['Lagi santai','#22c55e']};
 let selected=null,focusOn=false;
 const pillsEl=document.getElementById('pills');
-DIVS.forEach(d=>{const b=document.createElement('button');b.textContent=d.name;b.id='pill-'+d.id;
+DIVS.forEach(d=>{const b=document.createElement('button');b.innerHTML='<span class="dot" id="pilldot-'+d.id+'" style="background:#22c55e;margin-right:6px"></span>'+d.name;b.id='pill-'+d.id;
 b.onclick=()=>select(d.id);pillsEl.appendChild(b)});
 function select(id){selected=id;const d=DIVS.find(x=>x.id===id),s=statusData[id];
 people.forEach(p=>{p.ring.material.opacity=p.div.id===id?.95:0;
@@ -1393,16 +1393,17 @@ const upd=rows.map(d=>d.updated_at).filter(Boolean).sort().pop();
 return{divisions:rows,updated_at:upd,source:'endpoint'}}
 catch(e){const r=await fetch('status.json?t='+Date.now());const j=await r.json();j.source='fallback';return j}}
 async function loadStatus(){try{const j=await fetchStatus();
-(j.divisions||[]).forEach(d=>{if(statusData[d.id]&&['kerja','belajar','santai'].includes(d.status))statusData[d.id]={status:d.status,activity:d.activity}});
-const c={kerja:0,belajar:0,santai:0};DIVS.forEach(d=>c[statusData[d.id].status]++);
+(j.divisions||[]).forEach(d=>{if(statusData[d.id]&&['kerja','kolaborasi','belajar','santai'].includes(d.status))statusData[d.id]={status:d.status,activity:d.activity}});
+const c={kerja:0,kolaborasi:0,belajar:0,santai:0};DIVS.forEach(d=>c[statusData[d.id].status]++);
 document.getElementById('statusline').innerHTML=
 '<span class="dot blink" style="background:#ef4444"></span>'+c.kerja+' sibuk · '+
+'<span class="dot blink" style="background:#f97316"></span>'+c.kolaborasi+' kolaborasi · '+
 '<span class="dot blink" style="background:#a855f7"></span>'+c.belajar+' upgrade skill · '+
 '<span class="dot" style="background:#22c55e"></span>'+c.santai+' santai';
 if(j.updated_at){const u=new Date(j.updated_at);
 document.getElementById('updated').textContent='Status diperbarui '+String(u.getHours()).padStart(2,'0')+'.'+String(u.getMinutes()).padStart(2,'0')+' WIB'}
 window.__kantorStats.statusSource=j.source;
-drawPres();drawBoard();placeControls();if(selected)select(selected)}catch(e){}finally{statusLoaded=true}}
+DIVS.forEach(d=>{const el=document.getElementById('pilldot-'+d.id);if(el)el.style.background=ST[statusData[d.id].status][1]});drawPres();drawBoard();placeControls();if(selected)select(selected)}catch(e){}finally{statusLoaded=true}}
 loadStatus();setInterval(loadStatus,45000);fmtClock();setInterval(fmtClock,10000);
 /* kamera: putar/geser/zoom/otomatis/reset/fokus tracking */
 let az=.12,pol=.88,dist=56,target=new THREE.Vector3(0,1.2,.5),mode='rotate',auto=false,night=false;

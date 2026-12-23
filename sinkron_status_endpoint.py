@@ -9,7 +9,7 @@ import json, os, subprocess, sys
 BASE = os.path.dirname(os.path.abspath(__file__))
 REF = "oqrfaytvgirmzadpwivk"
 ALLOWED = {"id", "name", "role", "color", "status", "activity", "teams"}
-STATUSES = {"kerja", "belajar", "santai"}
+STATUSES = {"kerja", "kolaborasi", "belajar", "santai"}
 
 def esc(v):
     return "'" + str(v).replace("'", "''") + "'"

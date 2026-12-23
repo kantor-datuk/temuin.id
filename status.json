@@ -6,7 +6,7 @@
       "role": "ASPRI",
       "color": "#EC4899",
       "status": "kerja",
-      "activity": "Lagi kerja di meja, gelombang 1 iklan dan video Universal 3D Office Builder lolos QC menunggu ACC Datuk",
+      "activity": "Lagi kerja di meja, koordinasi video Tim Clipper AI yang sudah ACC dan live, perbaikan VO iklan bundel jalan",
       "teams": 2
     },
     {
@@ -15,7 +15,7 @@
       "role": "CEO · Kepala Seluruh Divisi",
       "color": "#FF7900",
       "status": "kerja",
-      "activity": "Lagi kerja di meja, pimpin pipeline kolaborasi divisi dan paket kampanye Adis menunggu keputusan Datuk",
+      "activity": "Lagi kerja di meja, pimpin perbaikan VO iklan bundel, video Tim Clipper AI sudah ACC dan live",
       "teams": 0
     },
     {
@@ -23,8 +23,8 @@
       "name": "Dian",
       "role": "Kepala Divisi E-book",
       "color": "#9F1239",
-      "status": "kerja",
-      "activity": "Lagi kerja di meja, kebenaran produk dan cover bundel resmi buat video iklan, produksi e-book tetap dijeda",
+      "status": "kolaborasi",
+      "activity": "Lagi kerja di meja, kebenaran kategori 4 e-book bundel buat iklan No4–10, produksi e-book tetap dijeda",
       "teams": 18
     },
     {
@@ -32,7 +32,7 @@
       "name": "Tegar",
       "role": "Flip the Tag",
       "color": "#EF4444",
-      "status": "kerja",
+      "status": "kolaborasi",
       "activity": "Lagi kerja di meja, analisis channel buat rekomendasi 5 Januari, upload baru tetap stop",
       "teams": 10
     },
@@ -42,7 +42,7 @@
       "role": "Temuin Insight",
       "color": "#06B6D4",
       "status": "kerja",
-      "activity": "Lagi kerja di meja, cek aturan submit Ternak Klip beres, Idol dan Pandai Gadai menunggu screenshot analitik segar, campaign clipper paralel jalan, antre upload DANA dan Reza sore ini",
+      "activity": "Lagi kerja di meja, campaign clipper paralel jalan, antre upload DANA dan Reza sore ini",
       "teams": 5
     },
     {
@@ -51,7 +51,7 @@
       "role": "Divisi Novel",
       "color": "#8B5CF6",
       "status": "kerja",
-      "activity": "Lagi kerja di meja, bab 17 terbit pagi ini, check-in harian sudah dicek tombolnya tidak ditemukan di web, kontrak eksklusif masih ditunggu",
+      "activity": "Lagi kerja di meja, Reborn Luna's Revenge di-ACC produksi, 10 bab siap upload menunggu ACC publish",
       "teams": 3
     },
     {
@@ -60,7 +60,7 @@
       "role": "Kreator CapCut",
       "color": "#EAB308",
       "status": "kerja",
-      "activity": "Lagi kerja di meja, video Universal 3D Office Builder dan gelombang 1 iklan lolos QC menunggu ACC Datuk",
+      "activity": "Lagi kerja di meja, editing iklan bundel dari naskah teraudit, video Tim Clipper AI sudah live",
       "teams": 0
     },
     {
@@ -77,8 +77,8 @@
       "name": "Rizki",
       "role": "Divisi Operasional & Keuangan",
       "color": "#14532D",
-      "status": "kerja",
-      "activity": "Lagi kerja di meja, laporan pagi selesai, pantau kas, claim, dan hitungan impas paket kampanye Adis",
+      "status": "santai",
+      "activity": "Lagi santai, laporan pagi selesai, pantau kas dan claim",
       "teams": 2
     },
     {
@@ -87,7 +87,7 @@
       "role": "Divisi Strategi Marketing",
       "color": "#2563EB",
       "status": "kerja",
-      "activity": "Lagi kerja di meja, gelombang 1 iklan dan video Universal 3D Office Builder lolos QC menunggu ACC Datuk, promosi produk live jalan",
+      "activity": "Lagi kerja di meja, video Tim Clipper AI sudah ACC dan live, promosi produk live dan iklan bundel jalan",
       "teams": 5
     },
     {
@@ -96,9 +96,9 @@
       "role": "Divisi Meta Ads",
       "color": "#C026D3",
       "status": "kerja",
-      "activity": "Lagi kerja di meja, lead creative iklan bundel, 3 video gelombang 1 lolos QC menunggu ACC Datuk, kampanye belum launch",
+      "activity": "Lagi kerja di meja, lead creative iklan bundel, revisi dinilai bagus, VO No1 dan narasi divariasikan, kampanye belum launch",
       "teams": 4
     }
   ],
-  "updated_at": "2026-12-23T08:23:15+07:00"
+  "updated_at": "2026-12-23T12:24:52+07:00"
 }
